@@ -23,5 +23,9 @@ class TestCheckPwd(unittest.TestCase):
         #testing that a password that is missing an uppercase letter fails the requirement
         self.assertFalse(check_pwd("abcdefgh1!"))
 
+    def test_missing_digit(self):
+        #testing that a password that is missing a digit fails the requirement
+        self.assertFalse(check_pwd("Abcdefgh!"))
+
 if __name__ == '__main__':
     unittest.main()
