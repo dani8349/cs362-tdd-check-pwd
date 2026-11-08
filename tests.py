@@ -31,5 +31,9 @@ class TestCheckPwd(unittest.TestCase):
         #testing that a password that is missing a valid symbol fails the requirement
         self.assertFalse(check_pwd("Abcdefgh1"))
 
+    def test_valid_password(self):
+        #testing that a valid password passes all requirements
+        self.assertTrue(check_pwd("Abcdefg1!"))
+
 if __name__ == '__main__':
     unittest.main()
