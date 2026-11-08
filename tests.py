@@ -15,5 +15,10 @@ class TestCheckPwd(unittest.TestCase):
         #testing that a password that is too long passes the length requirement
         self.assertFalse(check_pwd("A" * 21 + "b1!"))
 
+    def test_missing_lowercase(self):
+        #testing that a password that is missing a lowercase letter fails the requirement
+        self.assertFalse(check_pwd("ABCDEFGH1!"))
+
+
 if __name__ == '__main__':
     unittest.main()
