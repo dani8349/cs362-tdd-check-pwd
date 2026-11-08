@@ -7,5 +7,13 @@ class TestCheckPwd(unittest.TestCase):
         #testing that an empty string fails the length requirement
         self.assertFalse(check_pwd(""))
 
+    def test_too_short(self):
+        #testing that a password that is too short fails the length requirement
+        self.assertFalse(check_pwd("Ab1!abc"))
+
+    def test_too_long(self):
+        #testing that a password that is too long passes the length requirement
+        self.assertFalse(check_pwd("A" * 21 + "b1!"))
+
 if __name__ == '__main__':
     unittest.main()
