@@ -5,8 +5,11 @@ def check_pwd(pwd):
         return False
     if not any(c.isupper() for c in pwd):
         return False
-        
     if not any(c.isdigit() for c in pwd):
         return False
         
-    return False
+    allowed_symbols = "~`!@#$%^&*()_+-="
+    if not any(c in allowed_symbols for c in pwd):
+        return False
+        
+    return True
